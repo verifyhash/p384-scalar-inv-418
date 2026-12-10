@@ -9,6 +9,7 @@ version: "1.0.2"
 date-released: "2026-12-10"
 license: MIT
 repository-code: "https://github.com/verifyhash/p384-scalar-inv-418"
+doi: "10.5281/zenodo.25073707"
 url: "https://verifyhash.com/research/p384-scalar-inv-418/"
 abstract: "Constant-time Fermat addition chain for NIST P-384 (secp384r1) scalar inversion (n - 2): 418 = 379 S + 39 M; one operation shorter than the best chain listed on additionchains.com (Brian Smith, 2026: 419 = 377 S + 42 M) with three fewer multiplications, 16 operations shorter than mmcloughlin/addchain v0.4.0; with a zero-dependency Python verifier and a side-by-side comparison script."
 keywords:

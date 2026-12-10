@@ -1,5 +1,7 @@
 # NIST P-384 (secp384r1) Scalar Inversion (`n - 2`) — 418-Op Addition Chain (`379 S + 39 M`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25073707.svg)](https://doi.org/10.5281/zenodo.25073707)
+
 Author: **VerifyHash** (<https://verifyhash.com>)  
 Date: 2026
 
@@ -50,6 +52,10 @@ python3 compare.py
 ```
 
 Downloads the chain listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) (Brian Smith, 2026) and checks it and this repository's chain with the same rules: valid chain from 1, ends at `n - 2`, the same S/M counting, and 200 modular inverses each. It prints both lengths and costs side by side. To use a copy you downloaded yourself: `python3 compare.py <file>`. Zero dependencies.
+
+## Cite
+
+VerifyHash (2026). *NIST P-384 (secp384r1) scalar inversion (n - 2): a 418-operation addition chain (379 S + 39 M).* Zenodo. <https://doi.org/10.5281/zenodo.25073707>
 
 ## License
 
