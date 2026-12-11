@@ -15,7 +15,8 @@ n - 2 = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC7634D81F4372DDF581A0D
 ## Summary
 
 - **Total operations:** **`418`** (`379` squarings + `39` multiplications)
-- **One operation shorter than the best listed chain:** the chain listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) (Brian Smith, 2026) has length `419 = 377S + 42M`. This chain is `418 = 379S + 39M`: **1 operation shorter** and **3 fewer multiplications**, so it is also cheaper at every `S/M < 1.50` (`0.8S + M`: `342.20` vs `343.60`).
+- **One operation shorter than the previous best listed chain:** the chain previously listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) (Brian Smith, 2026) has length `419 = 377S + 42M`. This chain is `418 = 379S + 39M`: **1 operation shorter** and **3 fewer multiplications**, so it is also cheaper at every `S/M < 1.50` (`0.8S + M`: `342.20` vs `343.60`).
+- **Listed:** since 10 December 2026 this chain is the one listed for NIST P-384 scalar inversion at [`additionchains.com`](https://additionchains.com/LargeChains.html).
 - **Against `mmcloughlin/addchain` v0.4.0:** **`-16` ops shorter** (`418` vs `434 = 381S + 53M`, `addchain search`, default settings).
 - **Peak live registers:** **`17`** 384-bit registers in-place (`816 bytes`; `18` in pure SSA = `864 bytes`).
 - Neither chain is proved globally optimal.
@@ -36,7 +37,7 @@ n - 2 = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC7634D81F4372DDF581A0D
 - `p384_scalar_inv_379s_39m.acc` — Human-readable `addchain`-style schedule (`double`, `shift`, `add`).
 - `chain_steps.txt` — Explicit 418-step strictly increasing index representation (`a[k] = a[i] + a[j]`, `a[0] = 1`).
 - `p384-scalar-inverse-418.txt` — Strictly increasing one-integer-per-line format (`419` lines, `additionchains.com` format).
-- `compare.py` — Side-by-side check against the chain listed on `additionchains.com` (see below).
+- `compare.py` — Side-by-side check against Brian Smith's chain, previously listed on `additionchains.com` (see below).
 - `verify.py` — Zero-dependency Python verifier checking all three files from `{1}`, exact `(S, M)` counts, and 100 random 384-bit modular inverses (`inv(x) * x == 1 mod n`).
 
 ## Quick Verification
@@ -45,13 +46,13 @@ n - 2 = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC7634D81F4372DDF581A0D
 python3 verify.py
 ```
 
-## Compare with the listed chain
+## Compare with Brian Smith's chain
 
 ```bash
 python3 compare.py
 ```
 
-Downloads the chain listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) (Brian Smith, 2026) and checks it and this repository's chain with the same rules: valid chain from 1, ends at `n - 2`, the same S/M counting, and 200 modular inverses each. It prints both lengths and costs side by side. To use a copy you downloaded yourself: `python3 compare.py <file>`. Zero dependencies.
+Downloads Brian Smith's chain (2026), which was listed on [`additionchains.com`](https://additionchains.com/LargeChains.html) before this one and is still served there, and checks it and this repository's chain with the same rules: valid chain from 1, ends at `n - 2`, the same S/M counting, and 200 modular inverses each. It prints both lengths and costs side by side. To use a copy you downloaded yourself: `python3 compare.py <file>`. Zero dependencies.
 
 ## Cite
 
